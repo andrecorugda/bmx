@@ -2,7 +2,92 @@
 layout: default
 title: BMX
 description: "Burxt Markup Language, Extensible — you write markdown, you get a page, and it tells you when the document is wrong."
+landing: true
 ---
+
+<!-- LANDING -->
+<!-- The landing: a scene and a game, built in the same shape as burxt-lang.org's. The ember is
+     the family's guide (cropped to the flame, so the bare b stays Burxt's alone). Every verdict in
+     the game is real output from the tool, captured, and the page says so under it. -->
+<div class="lp-hero">
+<div class="lp-sparks" aria-hidden="true"><span style="--x:8%;--d:7s;--t:0s;--s:5px"></span><span style="--x:15%;--d:9s;--t:2.5s;--s:3px"></span><span style="--x:22%;--d:6.5s;--t:1s;--s:4px"></span><span style="--x:31%;--d:8s;--t:4s;--s:6px"></span><span style="--x:39%;--d:10s;--t:0.5s;--s:3px"></span><span style="--x:47%;--d:7.5s;--t:3s;--s:5px"></span><span style="--x:55%;--d:9s;--t:1.5s;--s:4px"></span><span style="--x:62%;--d:6s;--t:5s;--s:3px"></span><span style="--x:70%;--d:8.5s;--t:2s;--s:6px"></span><span style="--x:77%;--d:7s;--t:0.8s;--s:4px"></span><span style="--x:84%;--d:9.5s;--t:3.5s;--s:5px"></span><span style="--x:91%;--d:6.8s;--t:1.2s;--s:3px"></span></div>
+<div class="lp-marks"><span class="lp-moon" aria-hidden="true"><span class="lp-ember"></span></span><img class="lp-lockup" src="{{ site.baseurl }}/assets/bmx-lockup.svg" alt="BMX" width="239" height="96"></div>
+<p class="lp-eyebrow">Markdown that tells you when it is wrong</p>
+<h1 class="lp-h1">Write a page that<br><span>cannot be quietly&nbsp;wrong.</span></h1>
+<p class="lp-lede">BMX is markdown with one reading. When a document is broken, you get an error with a code, not a page that looks nearly right and ships anyway.</p>
+<p class="lp-cta"><a class="lp-btn lp-fire" href="#play">Play: ship it or stop it</a> <a class="lp-btn lp-ghost" href="{{ site.baseurl }}/guide/01-your-first-document.html">Your first document</a></p>
+<p class="lp-note">Free and open source · two implementations, one test suite · any language can host it</p>
+</div>
+
+<div class="lp-band" id="play">
+<p class="lp-kicker">60-second game</p>
+<h2 class="lp-title">Ship it or stop it</h2>
+<p class="lp-intro">An AI wrote five documents for your site. Each one <strong>looks fine at a glance</strong>. Publish or stop each one, then see what BMX said.</p>
+<div class="lp-game" data-lp-game>
+<div class="lp-top"><span class="lp-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="lp-score" aria-live="polite">Round 1 of 5</span></div>
+<div class="lp-body">
+<div class="lp-host"><span class="lp-ember small" aria-hidden="true"></span><p class="lp-bubble" aria-live="polite"></p></div>
+<div class="lp-card"><div class="lp-cardhead"><span data-file></span><span class="lp-okay">✓ looks fine</span></div><pre class="lp-doc" data-doc></pre></div>
+<p class="lp-choose"><button type="button" class="lp-btn lp-ghost dark" data-pick="yes">Publish</button> <button type="button" class="lp-btn lp-stop" data-pick="no">Stop it</button></p>
+<div class="lp-reveal" hidden><p class="lp-said"><code>bmx</code> said:</p><pre class="lp-term" data-said></pre><p class="lp-why" data-why></p><button type="button" class="lp-btn lp-blue" data-next>Next →</button></div>
+</div>
+<div class="lp-end" hidden><span class="lp-ember big" aria-hidden="true"></span><p class="lp-final" data-final></p><p class="lp-endsub">BMX stopped all four broken documents and rendered the good one, before any page existed.</p>
+<p class="lp-cta"><a class="lp-btn lp-blue" href="{{ site.baseurl }}/guide/03-when-bmx-says-no.html">How it works</a> <a class="lp-btn lp-ghost dark" href="{{ site.baseurl }}/guide/01-your-first-document.html">Your first document</a> <button type="button" class="lp-btn lp-ghost dark" data-again>Play again</button></p></div>
+<p class="lp-fine">Every verdict is real output from BMX's reference parser, captured. Nothing runs in your browser here.</p>
+</div>
+</div>
+{% raw %}
+<script type="application/json" id="lp-rounds">[{"task": "Write the customer's statement.", "file": "statement.bmx", "answer": "no", "doc": "# Statement\n\nYour balance is **£240.00", "said": "BMX-E002 at 29: unterminated strong", "why": "The closing ** never arrived. Markdown would print the two stars on the page and publish it."}, {"task": "Write the payment reminder.", "file": "reminder.bmx", "answer": "no", "doc": "# Reminder\n\nDear {{ customer.name,\n\nYour invoice is due.", "said": "BMX-E001 at 17: unterminated slot: no }} on this line, outside a quoted value", "why": "The name slot was cut off. The letter would have gone out with a brace where the name should be."}, {"task": "List what was ordered.", "file": "order.bmx", "answer": "no", "doc": "# Order\n\n:for: line in order.lines\n- {{ line.sku }}", "said": "BMX-E031 at 9: unterminated block: no `:!for:`", "why": "The generator stopped mid-document. BMX refuses half a document instead of rendering what arrived."}, {"task": "Write the receipt.", "file": "receipt.bmx", "answer": "yes", "doc": "# Receipt {{ order.reference }}\n\nThank you, **{{ customer.name }}**. Your total is {{ order.total }}.", "said": "<article class=\"bmx\"><h1>Receipt #1042<\/h1><p>Thank you, <strong>Ada<\/strong>. Your total is £52.75.<\/p><\/article>", "why": "A good document. BMX renders it, and every value is escaped on the way out."}, {"task": "Write the setup instructions.", "file": "setup.bmx", "answer": "no", "doc": "# Setup\n\n```sh\nburxt run app.bx\n\nThat is all you need.", "said": "BMX-E003 at 9: unterminated code fence", "why": "The fence was never closed. In markdown, everything after it becomes code, to the end of the page."}]</script>
+<script>
+(function () {
+  var data = document.getElementById('lp-rounds');
+  var game = document.querySelector('[data-lp-game]');
+  if (!data || !game) return;
+  var R = JSON.parse(data.textContent), q = function (s) { return game.querySelector(s); };
+  var i = 0, right = 0, pips = game.querySelectorAll('.lp-pips i');
+  function show() {
+    var r = R[i];
+    q('.lp-host .lp-bubble').innerHTML = 'The agent was asked: <strong></strong>';
+    q('.lp-host .lp-bubble strong').textContent = r.task;
+    q('[data-file]').textContent = r.file;
+    q('[data-doc]').textContent = r.doc;
+    q('.lp-score').textContent = 'Round ' + (i + 1) + ' of ' + R.length;
+    q('.lp-choose').hidden = false; q('.lp-reveal').hidden = true;
+    game.classList.remove('was-right', 'was-wrong');
+  }
+  function pick(c) {
+    var r = R[i], ok = c === r.answer;
+    if (ok) right++;
+    pips[i].className = ok ? 'hit' : 'miss';
+    game.classList.add(ok ? 'was-right' : 'was-wrong');
+    q('.lp-host .lp-bubble').textContent = ok
+      ? (r.answer === 'no' ? 'Caught it! The tool agrees.' : 'Right: that one was fine.')
+      : (r.answer === 'no' ? 'That one got past you. The tool stopped it.' : 'That one was fine. The tool passed it.');
+    q('[data-said]').textContent = r.said;
+    q('[data-why]').textContent = r.why;
+    q('[data-next]').textContent = i + 1 < R.length ? 'Next →' : 'See your score →';
+    q('.lp-choose').hidden = true; q('.lp-reveal').hidden = false;
+  }
+  game.querySelectorAll('[data-pick]').forEach(function (b) {
+    b.addEventListener('click', function () { pick(b.getAttribute('data-pick')); });
+  });
+  q('[data-next]').addEventListener('click', function () {
+    i++;
+    if (i < R.length) { show(); return; }
+    q('.lp-body').hidden = true; q('.lp-end').hidden = false;
+    game.classList.remove('was-right', 'was-wrong');
+    q('.lp-score').textContent = 'Done';
+    q('[data-final]').textContent = right === R.length ? 'You caught all ' + R.length + '.' : 'You got ' + right + ' of ' + R.length + ' right.';
+  });
+  q('[data-again]').addEventListener('click', function () {
+    i = 0; right = 0; pips.forEach(function (p) { p.className = ''; });
+    q('.lp-body').hidden = false; q('.lp-end').hidden = true; show();
+  });
+  show();
+})();
+</script>
+{% endraw %}
+<!-- /LANDING -->
 
 <!-- **The mark, then the tagline as the heading** — star-burxt's arrangement, which Andre asked for by
      pointing at it: *"follow star where the tag line is big Build a front end by writing a document."*
@@ -12,19 +97,17 @@ description: "Burxt Markup Language, Extensible — you write markdown, you get 
      not what the thing is called.** The name is already in the mark above it, in the tab title, and in the
      paragraph below, so spending the one big line on it says nothing a visitor did not already know.
 
-     So the mark moves out of the `h1` into its own `<p>`, exactly as star does, and the heading becomes the
-     claim. `alt="BMX"` still carries the name for anyone without images.
+     So the mark stays out of the `h1` and the heading is the claim. Since the landing scene above
+     (2026-12-23, the same shape as burxt-lang.org's front page), the mark sits beside the ember in that
+     scene rather than in a `<p class="lockup">` here; `alt="BMX"` still carries the name for anyone
+     without images.
 
      **The tagline is `SPEC.md` §1, not copy.** *"It always fails loudly… never output that looks nearly
      right."* Every word of "cannot be quietly wrong" is that sentence, which is the one thing BMX has that
      markdown does not — and the reason it is worth a heading is that it is the only claim here a reader
      cannot get from any other markdown dialect. -->
-<p class="lockup">
-  <img src="{{ site.baseurl }}/assets/bmx-lockup.svg" alt="BMX" width="239" height="96">
-</p>
 
 {% raw %}
-# Write a page that cannot be quietly wrong
 
 **Burxt Markup Language, Extensible.** You write markdown. You get a page.
 

@@ -348,3 +348,137 @@
   color: var(--ink-2);
   max-width: 34rem;
 }
+
+/* ==== the landing page: a scene and a game ======================================================
+ *
+ * The same shape as burxt-lang.org's front page, so the three sites read as one family: a night
+ * scene lit by the ember, one claim, two buttons, then a 60-second game whose every verdict is the
+ * real tool's output. `body.landing` comes from `landing: true` in the page's front matter; on a
+ * wide screen the documentation sidebar steps aside, and below 900px it is still the drawer.
+ * Classes are `lp-` prefixed so nothing here can collide with the documentation's own. */
+
+@media (min-width: 901px) {
+  .landing .side, .landing .toc { display: none !important; }
+  .landing .docs { display: block; max-width: none; }
+}
+.landing .doc-body { max-width: 46rem; margin: 0 auto; }
+
+.lp-hero, .lp-band { margin-inline: calc(50% - 50vw); padding-inline: 1.5rem; }
+.lp-hero {
+  position: relative; isolation: isolate; overflow: hidden; text-align: center;
+  padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(3.5rem, 7vw, 5rem);
+  background:
+    radial-gradient(60rem 26rem at 50% 115%, rgba(232, 81, 42, .55), transparent 70%),
+    radial-gradient(28rem 16rem at 50% 30%, rgba(255, 140, 70, .16), transparent 70%),
+    linear-gradient(180deg, #120a18 0%, #1a0f1f 55%, #2a1220 100%);
+  color: #fff;
+}
+.lp-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .55;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 8%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 41% 22%, #ffd8b8, transparent), radial-gradient(1px 1px at 63% 12%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 77% 26%, #fff, transparent), radial-gradient(1px 1px at 88% 9%, #ffd8b8, transparent);
+}
+.lp-sparks { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.lp-sparks span {
+  position: absolute; bottom: -12px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%;
+  background: radial-gradient(circle, #ffe3b3 0%, #ff8a4c 45%, rgba(255, 90, 42, 0) 70%);
+  box-shadow: 0 0 10px 2px rgba(255, 120, 60, .55); opacity: 0;
+  animation: lp-spark var(--d) linear var(--t) infinite;
+}
+@keyframes lp-spark {
+  0% { transform: translate(0, 0) scale(1); opacity: 0; } 10% { opacity: 1; }
+  60% { transform: translate(18px, -55vh) scale(.8); opacity: .8; }
+  100% { transform: translate(-10px, -95vh) scale(.3); opacity: 0; }
+}
+.lp-marks { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 2rem); flex-wrap: wrap; }
+/* The lockup is drawn for paper, so it sits on a soft light plate rather than on the night. */
+.lp-lockup { height: clamp(52px, 8vw, 80px); width: auto; margin: 0; padding: .6rem 1.1rem; border-radius: 18px; background: rgba(255, 255, 255, .94); box-shadow: 0 10px 40px -10px rgba(255, 120, 60, .5); }
+.lp-moon {
+  --m: clamp(110px, 16vw, 150px);
+  width: var(--m); height: var(--m); border-radius: 50%; flex: none; overflow: hidden;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 45%, #fff 62%, #fff4ec 100%);
+  box-shadow: 0 0 0 10px rgba(255, 180, 130, .08), 0 0 60px 10px rgba(255, 120, 60, .45), 0 0 140px 30px rgba(232, 81, 42, .25);
+}
+/* The ember alone: the still is 174x222 with the flame in its right half, so a box a third as wide
+ * as it is tall, with the image shifted left, shows the flame and none of the b. */
+.lp-ember {
+  --h: 92px; display: inline-block; flex: none;
+  width: calc(var(--h) * .34); height: var(--h);
+  background: url("burxt-ember-still.png") calc(var(--h) * -.405) center / auto 100% no-repeat;
+  animation: lp-float 4.5s cubic-bezier(.4, 0, .22, 1) infinite; transform-origin: 50% 90%;
+}
+.lp-moon .lp-ember { --h: calc(var(--m) * .9); }
+.lp-ember.small { --h: 76px; mix-blend-mode: multiply; }
+.lp-ember.big { --h: 150px; mix-blend-mode: multiply; }
+@keyframes lp-float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .lp-sparks { display: none; } .lp-ember { animation: none; } }
+
+.lp-eyebrow { margin: 1.75rem 0 0; font: 600 13px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #ffb27a; }
+.doc-body h1.lp-h1, .lp-h1 {
+  margin: .8rem auto 0; max-width: 60rem; border: 0; padding: 0;
+  font-size: clamp(36px, 1.3rem + 3.4vw, 64px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700; color: #fff;
+}
+.lp-h1 span { background: linear-gradient(92deg, #ffd0a8, #ff8a4c 45%, #ff5a2a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lp-lede { margin: 1.5rem auto 0; max-width: 36rem; font-size: clamp(17px, 1rem + .35vw, 19px); line-height: 1.5; color: #f1e6ee; }
+.lp-lede code { background: rgba(255, 255, 255, .12); color: #fff; border: 0; }
+.lp-cta { margin: 2rem 0 0; display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+.lp-note { margin: 1.4rem auto 0; max-width: 40rem; font-size: 14px; color: #d9cbd5; }
+
+.lp-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: .65rem 1.4rem; border-radius: 980px; border: 0; cursor: pointer;
+  font: 600 15px/1.2 var(--sans); text-decoration: none; transition: background .18s, transform .18s;
+}
+.lp-btn:hover { text-decoration: none; } .lp-btn:active { transform: scale(.98); }
+.lp-fire { background: linear-gradient(180deg, #ff6a3d, #b4380f); color: #fff; box-shadow: 0 10px 30px -8px rgba(255, 106, 61, .7); }
+.lp-fire:hover { background: linear-gradient(180deg, #ff7a52, #9e300c); color: #fff; }
+.lp-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); font-weight: 500; }
+.lp-ghost:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.lp-ghost.dark { color: #0058b8; box-shadow: inset 0 0 0 1px #d2d2d7; }
+.lp-ghost.dark:hover { background: #f5f5f7; color: #0058b8; }
+.lp-stop { background: #c8102e; color: #fff; } .lp-stop:hover { background: #a50d26; color: #fff; }
+.lp-blue { background: #0071e3; color: #fff; } .lp-blue:hover { background: #0058b8; color: #fff; }
+
+.lp-band { background: #f5f5f7; padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(3rem, 6vw, 5rem); margin-bottom: 2rem; }
+.lp-band > * { max-width: 50rem; margin-left: auto; margin-right: auto; }
+.lp-kicker { margin-bottom: 0; font: 600 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #b4380f; }
+.doc-body h2.lp-title, .lp-title { margin-top: .35rem; margin-bottom: .8rem; border: 0; font-size: clamp(28px, 1.2rem + 1.6vw, 38px); letter-spacing: -0.03em; }
+.lp-intro { font-size: 17px; line-height: 1.6; }
+
+.lp-game {
+  margin-top: 1.5rem; padding: clamp(1rem, 3vw, 1.6rem); border-radius: 22px;
+  background: #fff; border: 1px solid #e3e3e8; box-shadow: 0 30px 70px -35px rgba(29, 29, 31, .35);
+  transition: box-shadow .32s;
+}
+.lp-game [hidden] { display: none !important; }
+.lp-game.was-right { box-shadow: 0 0 0 3px #0f6f3c, 0 30px 70px -35px rgba(15, 111, 60, .45); }
+.lp-game.was-wrong { box-shadow: 0 0 0 3px #c8102e, 0 30px 70px -35px rgba(200, 16, 46, .45); }
+.lp-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.lp-pips { display: flex; gap: .4rem; }
+.lp-pips i { width: 28px; height: 6px; border-radius: 3px; background: #d2d2d7; }
+.lp-pips i.hit { background: #0f6f3c; } .lp-pips i.miss { background: #c8102e; }
+.lp-score { font: 600 13px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: #3a3a3e; }
+.lp-host { display: flex; align-items: flex-end; gap: 1rem; margin-bottom: 1rem; }
+.lp-bubble {
+  position: relative; margin: 0 0 1rem; padding: .9rem 1.15rem; border-radius: 18px;
+  background: #fff4ec; border: 1px solid #ffd8b8; box-shadow: 0 10px 30px -12px rgba(180, 56, 15, .28);
+  font-size: 16px; line-height: 1.5; color: #1d1d1f;
+}
+.lp-bubble::before { content: ""; position: absolute; left: -9px; bottom: 16px; width: 16px; height: 16px; background: inherit; border-left: 1px solid #ffd8b8; border-bottom: 1px solid #ffd8b8; transform: rotate(45deg); }
+.lp-card { border-radius: 12px; overflow: hidden; border: 1px solid #d2d2d7; }
+.lp-cardhead { display: flex; justify-content: space-between; padding: .55rem .9rem; background: #f5f5f7; border-bottom: 1px solid #e3e3e8; font: 13px/1.2 var(--mono); color: #1d1d1f; }
+.lp-okay { color: #0f6f3c; font-family: var(--sans); font-weight: 600; }
+pre.lp-doc { margin: 0; border: 0; border-radius: 0; padding: .9rem 1rem; background: #fff; font: 13.5px/1.6 var(--mono); white-space: pre-wrap; color: #1d1d1f; }
+.lp-choose { display: flex; gap: .75rem; justify-content: center; margin: 1.25rem 0 0; }
+.lp-choose .lp-btn { min-width: 9rem; font-size: 16px; }
+.lp-reveal { margin-top: 1.25rem; }
+.lp-said { margin: 0 0 .5rem; font-weight: 600; }
+pre.lp-term { margin: 0; padding: .9rem 1rem; border: 0; border-radius: 10px; background: #1d1d1f; color: #f5f5f7; font: 13px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.lp-why { font-size: 16px; line-height: 1.55; margin: .9rem 0 1.1rem; }
+.lp-end { text-align: center; padding: 1rem 0 .5rem; }
+.lp-final { font-size: clamp(22px, 1rem + 1.4vw, 30px); font-weight: 700; letter-spacing: -0.02em; margin: 1rem 0 .4rem; }
+.lp-endsub { font-size: 16px; max-width: 30rem; margin: 0 auto; }
+.lp-fine { font-size: 13px; color: #3a3a3e; margin: 1rem 0 0; }
