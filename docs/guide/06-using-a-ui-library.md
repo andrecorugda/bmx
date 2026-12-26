@@ -413,12 +413,12 @@ BMX's job. BMX is a format; it has no runtime and will not grow one.
 **[star-burxt](https://star.burxt-lang.org/)** is the framework built on BMX for exactly this,
 like Svelte or Vue. A component is one file: BMX markup and Burxt logic together, with the
 compiler checking what your buttons do. Its guide starts at
-[Your first component](https://star.burxt-lang.org/guide/01-your-first-component.html).
+[Your first component](https://star.burxt-lang.org/guides/your-first-component.html).
 
 star-burxt is also the host that section 3 was missing. A star component can write a library's
 classes on its own elements (`:div: class=…`), so Bootstrap's `btn` or a Tailwind utility goes where
 the library's documentation says it goes, and there is no list of supported libraries to be on.
-[Its short answer on UI libraries](https://star.burxt-lang.org/how-do-i.html) has working Tailwind,
+[Its guide to UI libraries](https://star.burxt-lang.org/guides/ui-libraries.html) has working Tailwind,
 Bootstrap and Shoelace apps.
 
 ## Which to reach for
