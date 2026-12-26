@@ -167,7 +167,10 @@ languages do.
 
 ---
 
-That is the guide. From here: [Writing a document](../syntax.html) is the complete syntax,
+**Next:** [Your first page](05-your-first-page.html): all of this, from an empty folder to a page
+open in your browser.
+
+For reference: [Writing a document](../syntax.html) is the complete syntax,
 [Styling the output](../styling.html) is the CSS, and [Building on BMX](../building-on.html) is
 for people writing a framework on top.
 {% endraw %}

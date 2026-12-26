@@ -152,6 +152,10 @@ Then:
 - **[3. When BMX says no](guide/03-when-bmx-says-no.html)** — autocorrect versus spellcheck
 - **[4. Views that check themselves](guide/04-views-that-check-themselves.html)** — the recipe
   card and the order ticket
+- **[5. Your first page](guide/05-your-first-page.html)** — from an empty folder to a real page in
+  your browser
+- **[6. Using a UI library](guide/06-using-a-ui-library.html)** — the same page under Pico,
+  Tailwind and Bootstrap
 
 ## Or just look up what you need
 
