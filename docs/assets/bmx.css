@@ -484,13 +484,13 @@
 .lp-cinema-proof strong { color: #fff; }
 .lp-cinema-proof a { color: #ffd0a8; }
 .lp-cinema-proof code { background: rgba(255, 255, 255, .12); color: #fff; border: 0; }
-.lp-cinema-shot { order: -1; perspective: 3000px; perspective-origin: 0% 50%; }
+.lp-cinema-shot { order: -1; perspective: 1500px; perspective-origin: 0% 50%; }
 .lp-win {
-  width: 112%; border-radius: 14px; overflow: hidden; background: #f6f7fb;
+  width: 138%; border-radius: 14px; overflow: hidden; background: #f6f7fb;
   border: 1px solid rgba(255, 255, 255, .22);
   box-shadow: 50px 60px 100px -30px rgba(0, 0, 0, .75), 0 30px 60px -25px rgba(255, 100, 50, .5),
               0 0 0 1px rgba(0, 0, 0, .3);
-  transform: rotateY(16deg); transform-origin: 0% 50%;
+  transform: rotateY(32deg); transform-origin: 0% 50%;
 }
 .lp-win-bar {
   display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 15px;
@@ -504,7 +504,7 @@
 @media (max-width: 900px) {
   .lp-cinema-in { grid-template-columns: 1fr; }
   .lp-cinema-shot { order: 0; }
-  .lp-win { width: 100%; transform: rotateY(8deg); }
+  .lp-win { width: 100%; transform: rotateY(16deg); }
 }
 @media (prefers-reduced-motion: reduce) { .lp-win { transform: none; } }
 
