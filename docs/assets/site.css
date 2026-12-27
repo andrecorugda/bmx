@@ -77,8 +77,13 @@ html {
   /* On `html` as well as on `body`. The page must never scroll sideways, and it was `html` that
    * did: `overflow-x: hidden` on body alone does not stop the document scrolling when something
    * inside it is wider than the viewport. Every wide thing on this site has its own scroll
-   * container; this is the guard for the one that gets missed. */
+   * container; this is the guard for the one that gets missed.
+   * `clip`, not `hidden`, where the browser has it: `hidden` on both `html` and `body` makes `body` a
+   * scroll container of its own, and the sidebar and the page rail are `position: sticky`, which
+   * sticks to the nearest scroll container; so they stuck to a body that never scrolls, and left
+   * with the page. `clip` hides the same overflow without becoming a scroller. */
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -90,6 +95,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;         /* the belt to the braces on every wide-content scroll container */
+  overflow-x: clip;           /* and not a scroll container, so sticky sidebars stick (see html) */
 }
 
 @media (prefers-reduced-motion: reduce) {
