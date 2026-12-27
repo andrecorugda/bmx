@@ -19,6 +19,48 @@ landing: true
 <p class="lp-note">Free and open source · two implementations, one test suite · any language can host it</p>
 </div>
 
+<section class="lp-cinema" aria-labelledby="try-now">
+<div class="lp-cinema-in">
+<div class="lp-cinema-copy">
+<h2 id="try-now" class="lp-try" data-type="Try it now.">Try it now.</h2>
+<p class="lp-cinema-lede">Write a document and watch the page follow as you type. BMX checks every keystroke. Nothing to install.</p>
+<a class="lp-btn lp-fire big" href="https://play.burxt-lang.org">Open the playground</a>
+<p class="lp-cinema-proof">Even this playground is built with <strong>Burxt alone</strong>: its server is a Burxt program, its page is <a href="https://star.burxt-lang.org">star-burxt</a> compiled to WebAssembly, and it previews BMX with the same parser you install. No Node, no React, no JavaScript framework.</p>
+</div>
+<div class="lp-cinema-shot">
+<div class="lp-win">
+<div class="lp-win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<img src="{{ site.baseurl }}/assets/playground.webp" width="1600" height="950" loading="lazy" alt="The Burxt playground with a BMX document on the left and the page it renders on the right, with no problems reported">
+</div>
+</div>
+</div>
+</section>
+<script>
+/* "Try it now." types itself when the band first comes into view. The full text is in the HTML, so
+   a reader without JavaScript, or who asked for less motion, simply sees it. */
+(function () {
+  var h = document.querySelector('.lp-try');
+  if (!h || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var text = h.getAttribute('data-type');
+  h.setAttribute('aria-label', text);
+  h.classList.add('typed-js');
+  h.innerHTML = '<span class="typed-text" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>';
+  var out = h.querySelector('.typed-text');
+  var io = new IntersectionObserver(function (seen) {
+    if (!seen[0].isIntersecting) return;
+    io.disconnect();
+    var i = 0;
+    (function next() {
+      out.textContent = text.slice(0, ++i);
+      if (i < text.length) setTimeout(next, text[i - 1] === ' ' ? 180 : 110);
+      else h.classList.add('typed-done');
+    })();
+  }, { threshold: 0.5 });
+  io.observe(h);
+})();
+</script>
+
 <div class="lp-band" id="play">
 <p class="lp-kicker">60-second game</p>
 <h2 class="lp-title">Ship it or stop it</h2>
