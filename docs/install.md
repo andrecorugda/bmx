@@ -39,7 +39,7 @@ So it is a dependency, named in your `burxt.package`:
 ```
 name        my-app
 version     0.1.0
-dependency  bmx  https://github.com/andrecorugda/bmx  burxt-0.12.0
+dependency  bmx  https://github.com/andrecorugda/bmx  burxt-0.12.2
 ```
 
 ```sh
@@ -72,8 +72,8 @@ depend on something that depends on BMX — [star-burxt](https://star.burxt-lang
 must declare BMX yourself, under the same name that package uses**:
 
 ```
-dependency  star  https://github.com/andrecorugda/star-burxt  v0.1.0
-dependency  bmx   https://github.com/andrecorugda/bmx         burxt-0.12.0  # star needs this
+dependency  star  https://github.com/andrecorugda/star-burxt  v0.4.0
+dependency  bmx   https://github.com/andrecorugda/bmx         burxt-0.12.2  # star needs this
 ```
 
 Leave the second line out and you get:
