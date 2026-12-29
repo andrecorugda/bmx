@@ -548,3 +548,160 @@ pre.lp-term { margin: 0; padding: .9rem 1rem; border: 0; border-radius: 10px; ba
 .lp-final { font-size: clamp(22px, 1rem + 1.4vw, 30px); font-weight: 700; letter-spacing: -0.02em; margin: 1rem 0 .4rem; }
 .lp-endsub { font-size: 16px; max-width: 30rem; margin: 0 auto; }
 .lp-fine { font-size: 13px; color: #3a3a3e; margin: 1rem 0 0; }
+
+/* ==== the story: five beats, played as you scroll ===============================================
+ *
+ * The same shape as burxt-lang.org's story: a night section, one beat per screen, the words in the
+ * right-hand column and a picture beside them. Each picture is drawn here in CSS; when the 3D world
+ * runs (`html.pw-on`, set by assets/pressworld.js) the pictures step aside and the canvas behind the
+ * section shows through. Every fact is in the words, never only in a picture. Classes are `pw-`
+ * prefixed: `.shot` is already a figure on this site.
+ *
+ * Motion is keyed on `.cued` (set only where the script can also play the beat) and `.rolling` (set
+ * when the beat is on screen); without them each beat is its finished picture. */
+.pw-story {
+  position: relative; isolation: isolate; overflow: hidden;
+  margin-inline: calc(50% - 50vw); padding: clamp(1rem, 3vw, 2.5rem) 1.5rem;
+  background-color: #120a18;
+  background-image:
+    radial-gradient(60rem 26rem at 50% 115%, rgba(232, 81, 42, .4), transparent 70%),
+    radial-gradient(40rem 22rem at 18% 12%, rgba(255, 140, 70, .12), transparent 70%),
+    linear-gradient(180deg, #2a1220 0%, #140a19 12%, #1a0f1f 60%, #2a1220 100%);
+  color: #f5eef3;
+}
+.pw-story a { color: #ffd0a8; }
+.pw-story code { background: rgba(255, 255, 255, .1); color: #fff; border: 0; }
+.pw-shot {
+  position: relative; max-width: 72rem; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem);
+  border-bottom: 1px solid rgba(255, 216, 184, .12);
+}
+.pw-shot:last-child { border-bottom: 0; }
+.pw-words { position: relative; z-index: 1; min-width: 0; }
+.pw-line { margin: 0 0 .3rem; font-size: clamp(20px, 1rem + 1.2vw, 30px); font-weight: 600; letter-spacing: -0.02em; color: #ffb27a; }
+.doc-body h2.pw-big, .pw-big {
+  margin: 0 0 1.1rem; border: 0; padding: 0;
+  font-size: clamp(36px, 1rem + 3.8vw, 64px); font-weight: 700; line-height: 1; letter-spacing: -0.045em; color: #fff;
+}
+.pw-big > a.anchor { display: none; }
+.pw-sub { max-width: 36rem; margin: 0 0 .9rem; font-size: 17px; line-height: 1.6; color: #f1e6ee; }
+.pw-sub strong { color: #ffd0a8; }
+.pw-fine { max-width: 36rem; margin: .4rem 0 0; font-size: 14px; line-height: 1.55; color: #ddd0da; }
+
+/* the evidence: the document as written, the page it makes, and what the tool printed */
+.pw-story pre.pw-doc, .pw-story pre.pw-term {
+  margin: 0 0 .9rem; padding: .85rem 1rem; border-radius: 10px; max-width: 36rem;
+  font: 13.5px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible;
+}
+.pw-story pre.pw-doc { background: #fff8f0; color: #1d1d1f; border: 0; box-shadow: 0 0 0 2px #1d1d1f, 3px 4px 0 2px #1d1d1f; transform: rotate(-.4deg); }
+.pw-story pre.pw-doc mark { background: rgba(200, 16, 46, .16); color: #a00d24; font-weight: 600; border-radius: 3px; padding: 0 .1em; }
+.pw-story pre.pw-term { background: #0b0610; border: 1px solid rgba(255, 216, 184, .22); color: #ffd8b8; font-size: 13px; }
+.pw-story pre.pw-term.is-bad { color: #ffb0a4; border-color: rgba(255, 90, 70, .55); box-shadow: 0 0 24px -6px rgba(255, 60, 40, .5); }
+.pw-story pre.pw-term.is-bad::before { content: "bmx said:  "; color: #ff8a7a; font-weight: 600; }
+.pw-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: .9rem; align-items: center; max-width: 36rem; margin-bottom: .9rem; }
+.pw-pair pre.pw-doc { margin: 0; }
+.pw-page { position: relative; padding: 2.1rem 1rem .9rem; border-radius: 10px; background: #fff; color: #1d1d1f; font-size: 15px; line-height: 1.45;
+  box-shadow: 0 0 0 2px #1d1d1f, 0 0 34px -4px rgba(255, 216, 184, .55); transform: rotate(.5deg); }
+.pw-page::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.3rem; border-radius: 10px 10px 0 0; border-bottom: 2px solid #1d1d1f;
+  background: #f4ede8 radial-gradient(circle at .8rem 50%, #ef6a5e 0 .22rem, transparent .24rem) no-repeat,
+              radial-gradient(circle at 1.55rem 50%, #f3bf4f 0 .22rem, transparent .24rem) no-repeat,
+              radial-gradient(circle at 2.3rem 50%, #5fc454 0 .22rem, transparent .24rem) #f4ede8 no-repeat; }
+.pw-page p { margin: 0; }
+.pw-page .pw-page-h { margin-bottom: .35rem; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.pw-agree { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .45rem .9rem; max-width: 36rem; margin: 0 0 .9rem; font-size: 14px; }
+.pw-agree dt { color: #ffb27a; font-weight: 600; }
+.pw-agree dd { margin: 0; min-width: 0; }
+.pw-agree code { white-space: normal; overflow-wrap: anywhere; font-size: 12.5px; }
+
+/* ---- the CSS pictures: the same five beats, drawn flat ----------------------------------------- */
+.pw2 { position: relative; height: clamp(16rem, 34vw, 28rem); font-size: clamp(8px, .3rem + .9vw, 17px); }
+.pw2 > * { position: absolute; }
+.pw2::before { content: ""; position: absolute; inset: 0; opacity: .8;
+  background-image: radial-gradient(1.5px 1.5px at 12% 22%, #fff 60%, transparent), radial-gradient(1px 1px at 31% 71%, #ffd8b8 60%, transparent),
+    radial-gradient(1.5px 1.5px at 47% 12%, #fff 60%, transparent), radial-gradient(1px 1px at 66% 86%, #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 88% 30%, #ffb27a 60%, transparent), radial-gradient(1px 1px at 6% 86%, #fff 60%, transparent); }
+.pw2-src { left: 4%; top: 6%; width: 5em; height: 5em; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 22%, #ffd0a8 36%, rgba(255, 138, 76, .5) 52%, transparent 70%); }
+.pw2-src::after { content: ""; position: absolute; inset: -1.6em; background: #fff8f0; opacity: .9;
+  clip-path: polygon(50% 0, 54% 46%, 100% 50%, 54% 54%, 50% 100%, 46% 54%, 0 50%, 46% 46%); filter: drop-shadow(0 0 .4em #ffd0a8); }
+.pw2-doc, .pw2-page { width: 2.3em; height: 3em; border-radius: .2em; box-shadow: 0 0 0 .12em #1d1d1f; }
+.pw2-doc { background: #fff8f0 repeating-linear-gradient(180deg, transparent 0 .42em, rgba(180, 56, 15, .45) .42em .52em) .35em .5em / 1.4em 2em no-repeat; }
+.pw2-page { background: #fff linear-gradient(#f4ede8, #f4ede8) 0 0 / 100% .55em no-repeat;
+  box-shadow: 0 0 0 .12em #1d1d1f, 0 0 1.4em .2em rgba(255, 216, 184, .55); }
+.pw2-page::after { content: ""; position: absolute; left: .3em; right: .5em; top: .9em; height: 1.6em;
+  background: linear-gradient(#1d1d1f, #1d1d1f) 0 0 / 70% .3em no-repeat, repeating-linear-gradient(180deg, transparent 0 .45em, rgba(29, 29, 31, .25) .45em .55em) 0 .5em / 100% 1.1em no-repeat; }
+.pw2-doc.s1 { left: 18%; top: 18%; transform: rotate(-14deg) scale(.7); }
+.pw2-doc.s2 { left: 30%; top: 30%; transform: rotate(8deg) scale(.85); }
+.pw2-doc.s3 { left: 42%; top: 44%; transform: rotate(-6deg); }
+.pw2-planet { left: 58%; top: 52%; width: 7em; height: 7em; margin: -3.5em 0 0 -3.5em; border-radius: 50%;
+  background-color: #ffb27a;
+  background-image: repeating-linear-gradient(0deg, transparent 0 .85em, rgba(29, 29, 31, .2) .85em .95em), repeating-linear-gradient(90deg, #fff4ec 0 1.25em, #ffb27a 1.25em 1.45em);
+  box-shadow: inset -1.2em -.8em 0 rgba(26, 15, 31, .45), 0 0 0 .18em #1d1d1f, 0 0 2em rgba(255, 176, 110, .35); }
+.pw2-ring { left: 58%; top: 52%; width: 16em; height: 4em; margin: -2em 0 0 -8em; border-radius: 50%;
+  border: .5em solid #e8512a; box-shadow: 0 0 0 .14em #1d1d1f, inset 0 0 0 .14em #1d1d1f, 0 0 1.4em rgba(255, 138, 76, .6); transform: rotate(-8deg); }
+.pw2-page.o1 { left: 80%; top: 22%; transform: rotate(12deg) scale(.8); }
+.pw2-page.o2 { left: 74%; top: 74%; transform: rotate(-10deg) scale(.7); }
+/* a press seen side-on: the doc on the left, the line of the press, the page on the right */
+.pw2-doc.big, .pw2-page.big { width: 7.5em; height: 9.8em; top: 50%; margin-top: -4.9em; border-radius: .35em; box-shadow: 0 0 0 .2em #1d1d1f, .3em .4em 0 .2em #1d1d1f; }
+.pw2-doc.big { left: 6%; transform: rotate(-4deg); background-size: 4.8em 6em; background-position: 1.2em 1.6em; }
+.pw2-page.big { right: 6%; transform: rotate(3deg); background-size: 100% 1.4em; box-shadow: 0 0 0 .2em #1d1d1f, 0 0 2.6em .4em rgba(255, 216, 184, .55); }
+.pw2-page.big::after { left: .9em; right: 1.2em; top: 2.4em; height: 5em; background-size: 70% .8em, 100% 3.6em; background-position: 0 0, 0 1.3em; }
+.pw2-gate { left: 50%; top: 50%; width: 3.4em; height: 15em; margin: -7.5em 0 0 -1.7em; border-radius: 50%;
+  border: .55em solid #e8512a; box-shadow: 0 0 0 .14em #1d1d1f, inset 0 0 0 .14em #1d1d1f, 0 0 2em rgba(255, 138, 76, .7), inset 0 0 2em rgba(255, 200, 150, .5); }
+.pw2-gate.is-red { border-color: #c8102e; box-shadow: 0 0 0 .14em #1d1d1f, inset 0 0 0 .14em #1d1d1f, 0 0 2.4em rgba(255, 50, 40, .85), inset 0 0 2em rgba(255, 80, 60, .6); }
+.pw2-doc.torn { left: auto; right: 54%; transform: rotate(-2deg);
+  clip-path: polygon(0 0, 100% 0, 100% 38%, 86% 44%, 94% 52%, 80% 60%, 90% 68%, 76% 77%, 86% 86%, 72% 100%, 0 100%); }
+.pw2-stop { left: 50%; top: 22%; width: 3em; height: 3em; margin-left: -1.5em; border-radius: 50%; display: grid; place-items: center;
+  font: 700 1.6em/1 var(--sans); color: #fff; background: #c8102e; box-shadow: 0 0 0 .1em #1d1d1f, 0 0 0 .2em #fff4ec, 0 0 1.4em #ff4a2a; }
+.pw2-chip { position: absolute; left: .9em; top: 4.2em; padding: .2em .45em; border-radius: .25em; font: 700 .95em/1 var(--mono); color: #fff; background: #c8102e; box-shadow: 0 0 0 .12em #1d1d1f; }
+.pw2-plain { position: absolute; left: .9em; top: 6.6em; font: 600 .95em/1 var(--mono); font-style: normal; color: #55555c; }
+.pw2-planet.l, .pw2-ring.l { left: 24%; top: 66%; } .pw2-planet.r, .pw2-ring.r { left: 76%; top: 66%; }
+.pw2-planet.l, .pw2-planet.r { width: 5em; height: 5em; margin: -2.5em 0 0 -2.5em; }
+.pw2-ring.l, .pw2-ring.r { width: 11em; height: 2.8em; margin: -1.4em 0 0 -5.5em; }
+.pw2-planet.r { background-color: #d9b8e6; background-image: repeating-linear-gradient(0deg, transparent 0 .85em, rgba(29, 29, 31, .2) .85em .95em), repeating-linear-gradient(90deg, #fff4ec 0 1.25em, #d9b8e6 1.25em 1.45em); }
+.pw2-ring.r { border-color: #ffb27a; transform: rotate(8deg); }
+.pw2-page.twin { left: 50%; top: 10%; width: 4.6em; height: 6em; margin-left: -2.3em; }
+.pw2-page.twin::after { top: 1.4em; height: 3em; background-size: 70% .45em, 100% 2.2em; }
+.pw2-page.twin.a { transform: translateX(-.35em) rotate(-5deg); opacity: .85; }
+.pw2-page.twin.b { transform: translateX(.35em) rotate(4deg); }
+.pw2-ok { left: 50%; top: 6%; margin-left: 2.4em; width: 2.2em; height: 2.2em; border-radius: 50%; display: grid; place-items: center;
+  font: 700 1.2em/1 var(--sans); color: #fff; background: #ff8a4c; box-shadow: 0 0 0 .1em #1d1d1f, 0 0 1.2em #ffb27a; }
+
+/* the words arrive, a line at a time */
+.pw-words > * { transition: opacity .6s cubic-bezier(.2, .7, .2, 1), transform .6s cubic-bezier(.2, .7, .2, 1); }
+.pw-shot.cued .pw-words > * { opacity: 0; transform: translateY(8px); }
+.pw-shot.rolling .pw-words > * { opacity: 1; transform: none; }
+.pw-shot.rolling .pw-words > :nth-child(2) { transition-delay: .25s; }
+.pw-shot.rolling .pw-words > :nth-child(3) { transition-delay: .5s; }
+.pw-shot.rolling .pw-words > :nth-child(4) { transition-delay: .7s; }
+.pw-shot.rolling .pw-words > :nth-child(n+5) { transition-delay: .9s; }
+
+@media (max-width: 720px) {
+  .pw-shot { grid-template-columns: 1fr; gap: 1rem; }
+  .pw2 { height: clamp(13rem, 62vw, 18rem); }
+  .pw-pair { grid-template-columns: 1fr; }
+  .pw-agree { grid-template-columns: 1fr; gap: .2rem; }
+  .pw-agree dd + dt { margin-top: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pw-story *, .pw-story *::before, .pw-story *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---- the 3D world, when it runs ------------------------------------------------------------------
+ * The canvas sits behind the story; the CSS pictures step aside but keep their room, so the camera
+ * has a place on screen to put each subject. A soft dark field behind each column of words keeps
+ * every word at 4.5:1 or better, whatever light passes behind it. */
+.pw-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+.pw-canvas.is-on { opacity: 1; }
+.pw-on .pw-story { background: transparent; }
+.pw-on .pw2 > *, .pw-on .pw2::before { visibility: hidden; }
+.pw-on .pw-shot { min-height: 92vh; border-bottom-color: transparent; }
+.pw-on .pw-words { isolation: isolate; text-shadow: 0 1px 2px #120a18, 0 0 18px #120a18; }
+.pw-on .pw-words pre, .pw-on .pw-words .pw-page, .pw-on .pw-words code { text-shadow: none; }
+.pw-on .pw-words::before { content: ""; position: absolute; z-index: -1; inset: -2rem -2.5rem; pointer-events: none; border-radius: 2.5rem;
+  background: rgba(18, 10, 24, .84); filter: blur(22px); }
+@media (max-width: 720px) {
+  .pw-on .pw-shot { min-height: 0; padding-top: 0; }
+  .pw-on .pw2 { height: 52vh; }
+  .pw-on .pw-words::before { inset: -1.2rem -1rem; }
+}

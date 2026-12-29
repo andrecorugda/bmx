@@ -38,9 +38,11 @@
 //   `platform`    The artefact under test, or the runtime it runs in, is JavaScript and nothing else can
 //                 be: VS Code's extension host is Node, a TextMate grammar is tokenised by a JS engine,
 //                 and `docs/assets/code.js` runs in the reader's browser.
-//   `vendored`    A byte copy of a file from burxt-lang.org. `docs/_config.yml` says re-copy rather than
-//                 edit, so it carries no marker and is named here instead — editing it to add one would
-//                 break the property that makes it a copy.
+//   `vendored`    A byte copy of a file from burxt-lang.org: `docs/assets/site.js`, which
+//                 `docs/_config.yml` says to re-copy rather than edit, and the landing page's three.js
+//                 subset under `docs/assets/vendor/`, which `cmp` against burxt-lang.org's must keep
+//                 passing. Neither carries a marker; they are named in `vendored()` instead, because
+//                 editing a copy to add one would break the property that makes it a copy.
 //   `gap`         **Could be Burxt and is not.** Named rather than defended. This is the number the rule
 //                 is about, and it is the only category that should ever shrink.
 //
@@ -111,8 +113,15 @@ function reasons() -> [String] {
 const REASONS_SHOWN: String = "('reference', 'neutral', 'bootstrap', 'platform', 'gap')";
 
 // Files that must not be edited, so they cannot carry a marker. The reason lives here because the
-// alternative is editing the thing whose whole property is being an unedited copy.
-const VENDORED: String = "docs/assets/site.js";
+// alternative is editing the thing whose whole property is being an unedited copy. A function rather than
+// a `const`, because a `const` names a scalar and this is a list. The three.js licence beside the subset
+// is `.txt`, which this check does not scan, so it needs no entry.
+function vendored() -> [String] {
+    let mutable out: [String] = [];
+    let a: Int = push(out, "docs/assets/site.js");
+    let b: Int = push(out, "docs/assets/vendor/three-subset-0.171.0.min.js");
+    return out;
+}
 
 // Never scanned: git's own, installed dependencies, and the parser copy `pack.bx` stages into the
 // extension (gitignored, and counting it is what made an outside audit read 8,125 where the tree has
@@ -285,7 +294,7 @@ match file_walk(".") {
                     None => { }
                     Some(text) => {
                         let mutable reason: String = "";
-                        if rel == VENDORED {
+                        if has(vendored(), rel) {
                             reason = "vendored";
                         } else {
                             reason = declared(text);

@@ -19,6 +19,155 @@ landing: true
 <p class="lp-note">Free and open source · two implementations, one test suite · any language can host it</p>
 </div>
 
+<!-- THE STORY -->
+<!-- Five beats, played as you scroll, in the same shape as burxt-lang.org's story: a planet of pages
+     inside a printing-press ring. Every fact is in the HTML below; the 3D world behind it
+     (assets/pressworld.js) is decoration, and the CSS picture in each beat is what a reader sees
+     without JavaScript, without WebGL, with motion reduced, or with Save-Data.
+
+     What each beat rests on, captured 2026-12-29 at BMX e7311ec:
+     - the receipt: `render()` in reference/bmx.js with the three bindings named under it.
+     - E001, E002, E003, R002: reference/bmx.js, and E001 also from burxt/examples/parse.bx built with
+       Burxt 1.7.0, which printed the same line.
+     - the script: `node reference/bmx.js --render` on the document shown. No raw HTML: SPEC.md §7 and
+       ESCAPING.md ("BMX has no `{{{ raw }}}`"; a host grants raw by a named call, Burxt's html_raw).
+     - "more than ninety documents", "two implementations", "one author", "1.0 when": docs/promise.md. -->
+{% raw %}
+<section class="pw-story" aria-label="What BMX does, in five scenes">
+
+<div class="pw-shot" data-world="stream" data-shot>
+<div class="pw-pic pw2" aria-hidden="true"><span class="pw2-src"></span><i class="pw2-doc s1"></i><i class="pw2-doc s2"></i><i class="pw2-doc s3"></i><span class="pw2-planet"></span><span class="pw2-ring"></span><i class="pw2-page o1"></i><i class="pw2-page o2"></i></div>
+<div class="pw-words">
+<p class="pw-line">Your AI already writes documents.</p>
+<h2 class="pw-big">Now each one is a web&nbsp;page.</h2>
+<p class="pw-sub">Ask an AI for a page and it answers in headings, lists and bold: a document. BMX reads
+exactly that shape, with <code>{{ … }}</code> holes for your values, and makes the HTML. You write a
+document; you get a page.</p>
+<p class="pw-sub">What it adds is the thing markdown never had: <strong>it says no</strong>. Scroll on
+and watch the press.</p>
+</div>
+</div>
+
+<div class="pw-shot" data-world="press" data-shot>
+<div class="pw-pic pw2" aria-hidden="true"><i class="pw2-doc big"></i><span class="pw2-gate"></span><i class="pw2-page big"></i></div>
+<div class="pw-words">
+<p class="pw-line">In goes a document.</p>
+<h2 class="pw-big">Out comes a&nbsp;page.</h2>
+<div class="pw-pair">
+<pre class="pw-doc"># Receipt {{ order.reference }}
+
+Thank you, **{{ customer.name }}**.
+Your total is {{ order.total }}.</pre>
+<div class="pw-page"><p class="pw-page-h">Receipt #1042</p><p>Thank you, <strong>Ada</strong>. Your total is £52.75.</p></div>
+</div>
+<pre class="pw-term is-ok">&lt;article class="bmx"&gt;&lt;h1&gt;Receipt #1042&lt;/h1&gt;&lt;p&gt;Thank you, &lt;strong&gt;Ada&lt;/strong&gt;. Your total is £52.75.&lt;/p&gt;&lt;/article&gt;</pre>
+<p class="pw-sub">One reading, so the same document makes the same HTML in every tool that reads BMX, and
+every value is escaped on its way into the page.</p>
+<p class="pw-fine">Real output from BMX's reference parser, given <code>order.reference</code> = #1042,
+<code>customer.name</code> = Ada and <code>order.total</code> = £52.75.</p>
+</div>
+</div>
+
+<div class="pw-shot" data-world="torn" data-shot>
+<div class="pw-pic pw2" aria-hidden="true"><i class="pw2-doc big torn"></i><span class="pw2-gate is-red"></span><b class="pw2-stop">✕</b></div>
+<div class="pw-words">
+<p class="pw-line">A document cut off halfway?</p>
+<h2 class="pw-big">Stopped at the&nbsp;press.</h2>
+<pre class="pw-doc"># Reminder
+
+Dear <mark>{{ customer.name,</mark>
+
+Your invoice is due.</pre>
+<pre class="pw-term is-bad">BMX-E001 at 17: unterminated slot: no }} on this line, outside a quoted value</pre>
+<p class="pw-sub">Markdown never refuses anything, so a broken document becomes a page that looks nearly
+right and ships. BMX has one reading, and a document that does not fit it is <strong>an error with a
+code</strong>. Nothing is half-printed.</p>
+<p class="pw-sub">A hole with no value is turned back the same way, instead of a letter that begins
+<em>“Dear ,”</em>: <code>BMX-R002 at 8: no binding for slot `customer.name`</code></p>
+</div>
+</div>
+
+<div class="pw-shot" data-world="script" data-shot>
+<div class="pw-pic pw2" aria-hidden="true"><i class="pw2-doc big"><b class="pw2-chip">&lt;script&gt;</b></i><span class="pw2-gate"></span><i class="pw2-page big"><em class="pw2-plain">&lt;script&gt;</em></i></div>
+<div class="pw-words">
+<p class="pw-line">An agent slipped in a script?</p>
+<h2 class="pw-big">It prints as&nbsp;words.</h2>
+<pre class="pw-doc"># Note
+
+Please run &lt;script&gt;alert(1)&lt;/script&gt; now.</pre>
+<pre class="pw-term is-ok">&lt;article class="bmx"&gt;&lt;h1&gt;Note&lt;/h1&gt;&lt;p&gt;Please run &amp;lt;script&amp;gt;alert(1)&amp;lt;/script&amp;gt; now.&lt;/p&gt;&lt;/article&gt;</pre>
+<p class="pw-sub">BMX has no way to pass HTML through. A tag in a document, or in a value, reaches the
+page as text a reader can see, never as markup a browser runs.</p>
+<p class="pw-fine">A host can still grant raw HTML on purpose, by a named call a reviewer can search
+for; Burxt spells it <code>html_raw</code>. The format itself has no switch for it.</p>
+</div>
+</div>
+
+<div class="pw-shot" data-world="agree" data-shot>
+<div class="pw-pic pw2" aria-hidden="true"><span class="pw2-planet l"></span><span class="pw2-ring l"></span><span class="pw2-planet r"></span><span class="pw2-ring r"></span><i class="pw2-page twin a"></i><i class="pw2-page twin b"></i><b class="pw2-ok">✓</b></div>
+<div class="pw-words">
+<p class="pw-line">Can you rely on it?</p>
+<h2 class="pw-big">Two presses. One&nbsp;page.</h2>
+<p class="pw-sub">BMX is written down twice: once as an explanation, and once as more than ninety
+documents paired with exactly what each must produce. Two implementations, one written in
+<a href="https://burxt-lang.org">Burxt</a> and a JavaScript reference, run against that folder and
+against each other.</p>
+<dl class="pw-agree">
+<dt>JavaScript reference</dt><dd><code>BMX-E001 at 17: unterminated slot: no }} on this line, outside a quoted value</code></dd>
+<dt>Burxt implementation</dt><dd><code>BMX-E001 at 17: unterminated slot: no }} on this line, outside a quoted value</code></dd>
+</dl>
+<p class="pw-fine">Both were written by the same author, so they catch mistakes, not ambiguity. BMX is
+0.12, and it becomes 1.0 when someone who did not write the rules builds an implementation that passes.
+<a href="implementing.html">Write one →</a></p>
+</div>
+</div>
+
+</section>
+{% endraw %}
+<script>
+/* The story's words arrive as each beat comes into view. The page holds every beat finished; this
+   cues a beat (its first frame) only where it can also play it, so without JavaScript, or with
+   motion reduced, every word is simply there. */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var shots = document.querySelectorAll('.pw-story [data-shot]');
+  shots.forEach(function (s) { s.classList.add('cued'); });
+  var io = new IntersectionObserver(function (seen) {
+    seen.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      requestAnimationFrame(function () { e.target.classList.add('rolling'); });
+    });
+  }, { threshold: 0.2 });
+  shots.forEach(function (s) { io.observe(s); });
+})();
+/* The press world. A three.js scene drawn in the family's hand sits behind the story and the camera
+   moves through it as you scroll. It is only decoration: every word and document stays in the HTML.
+   It loads only when the story comes near, only with WebGL, never with motion reduced, never with
+   Save-Data, and not on a small screen without WebGL2. Anything else keeps the CSS pictures. */
+(function () {
+  if (!('IntersectionObserver' in window) || !window.matchMedia) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  var probe = document.createElement('canvas'), gl2 = null, gl = null;
+  try { gl2 = probe.getContext('webgl2'); gl = gl2 || probe.getContext('webgl'); } catch (e) { return; }
+  if (!gl) return;
+  if (!gl2 && matchMedia('(max-width: 700px)').matches) return;
+  var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+  var story = document.querySelector('.pw-story');
+  if (!story) return;
+  var io = new IntersectionObserver(function (seen) {
+    if (!seen[0].isIntersecting) return;
+    io.disconnect();
+    import('{{ site.baseurl }}/assets/pressworld.js?v={{ site.time | date: "%s" }}')
+      .then(function (m) { m.start(); })
+      .catch(function (e) { if (window.console) console.warn('press world not started:', e); });
+  }, { rootMargin: '600px 0px' });
+  io.observe(story);
+})();
+</script>
+
 <section class="lp-cinema" aria-labelledby="try-now">
 <div class="lp-cinema-in">
 <div class="lp-cinema-copy">
